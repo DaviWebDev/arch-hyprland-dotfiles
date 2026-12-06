@@ -1,0 +1,21 @@
+# Arquivos locais ou gerados
+__pycache__/
+*.py[cod]
+*.o
+*.d
+*.a
+*.so
+*.so.*
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.sqlite3*
+*.log
+*.zip
+manifesto.json
+groups.json
+.env
+.env.*
+backups/
+quarentena/
