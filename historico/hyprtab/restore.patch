@@ -1,0 +1,21 @@
+diff --git a/plugins/hyprtab/plugins/hyprtab/src/main.cpp b/plugins/hyprtab/plugins/hyprtab/src/main.cpp
+index 363d189..56b4482 100644
+--- a/plugins/hyprtab/plugins/hyprtab/src/main.cpp
++++ b/plugins/hyprtab/plugins/hyprtab/src/main.cpp
+@@ -129,15 +129,8 @@ void begin() {
+         const auto c = w ? g_clients.find(addr(w)) : g_clients.end();
+         return c != g_clients.end() && classIgnored(c->second.first, ignore);
+     });
+-    if (g_session.empty())
++    if (g_session.size() < 2)
+         return;
+-    // Uma janela visivel nao exige alternador; uma minimizada exige restauracao.
+-    if (g_session.size() == 1) {
+-        const auto w = g_session.front().lock();
+-        if (!w || !w->m_workspace ||
+-            w->m_workspace->addressableName() != "special:desktop-minimized")
+-            return;
+-    }
+     g_active       = true;
+     g_index        = 0;
+     g_haveAnchor   = false;
