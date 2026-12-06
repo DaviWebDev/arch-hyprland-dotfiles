@@ -15,6 +15,9 @@ CMakeFiles/
 *.zip
 manifesto.json
 groups.json
+geometria.tsv
+geometria.tsv.tmp
+target-*.lock
 .env
 .env.*
 backups/

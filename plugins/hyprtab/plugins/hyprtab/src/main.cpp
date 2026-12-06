@@ -174,7 +174,8 @@ void commit() {
     // Restaurar antes de focar; não abrir o workspace de minimização.
     if (w->m_workspace && w->m_workspace->addressableName() == "special:desktop-minimized") {
         const auto result = HyprlandAPI::invokeHyprctlCommand("dispatch",
-            std::string("hl.dsp.exec_cmd(\"/usr/bin/python3 /home/Davi/.config/hypr/custom/scripts/windows-desktop.py acao restaurar-alvo ") + addr(w) + "\")");
+            std::string(R"lua(hl.dsp.exec_cmd([==[case "${XDG_CONFIG_HOME:-}" in /*) config="$XDG_CONFIG_HOME";; *) config="$HOME/.config";; esac; exec /usr/bin/python3 "$config/hypr/custom/scripts/windows-desktop.py" acao restaurar-alvo )lua")
+            + addr(w) + "]==])");
         (void)result;
         return;
     }
