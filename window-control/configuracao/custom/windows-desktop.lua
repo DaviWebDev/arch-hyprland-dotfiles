@@ -5,7 +5,7 @@ local helper = paths.desktop_command
 
 -- Gerado por configurar-janelas.py; carregado depois dos shellOverrides.
 hl.config({
-    general = { resize_on_border = true, border_size = 2, gaps_in = 0, gaps_out = 0,
+    general = { resize_on_border = true, border_size = 2, gaps_in = 8, gaps_out = 20,
         snap = { enabled = true, monitor_gap = 0, window_gap = 0, respect_gaps = false } },
     input = { follow_mouse = 0, float_switch_override_focus = 0, focus_on_close = 2 },
     misc = { float_force_onscreen = 1, new_float_force_onscreen = 2, enable_swallow = false },
@@ -206,6 +206,19 @@ local function v5_max_box(w)
     return x-6+border,y-6+border+bar,ww+12-2*border,hh+12-2*border-bar
 end
 -- END RESERVA INDIVIDUAL V5
+-- BEGIN MARGEM PREENCHER
+-- Margem (px) em volta da janela somente no estado Preencher.
+local MARGEM_PREENCHER = 10
+do
+    local v5_max_box_sem_margem = v5_max_box
+    v5_max_box = function(w)
+        local x,y,ww,hh = v5_max_box_sem_margem(w)
+        if not x then return nil end
+        local m = MARGEM_PREENCHER
+        return x+m, y+m, ww-2*m, hh-2*m
+    end
+end
+-- END MARGEM PREENCHER
 -- END DESKTOP-V5 GEOMETRY TEST
 
 local function fake_max(w, toggle)
