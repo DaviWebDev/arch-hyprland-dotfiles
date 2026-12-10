@@ -1,0 +1,80 @@
+diff --git a/modules/common/functions/Session.qml b/modules/common/functions/Session.qml
+index c200e65..66e691a 100644
+--- a/modules/common/functions/Session.qml
++++ b/modules/common/functions/Session.qml
+@@ -29,11 +29,10 @@ Singleton {
+     }
+ 
+     function logout() {
+-        closeAllWindows();
+         if (WM.compositor === "niri") {
+             Quickshell.execDetached(["niri", "msg", "action", "quit"]);
+         } else {
+-            Quickshell.execDetached(["pkill", "-i", "Hyprland"]);
++            Quickshell.execDetached(["bash", "-c", "hyprshutdown"]);
+         }
+     }
+ 
+@@ -42,21 +41,20 @@ Singleton {
+     }
+ 
+     function hibernate() {
+-        Quickshell.execDetached(["bash", "-c", `systemctl hibernate || loginctl hibernate`]);
++        Quickshell.execDetached(["bash", "-c", "hyprshutdown -t 'Entering hibernation mode...' --post-cmd 'systemctl hibernate'"]);
+     }
+ 
+     function poweroff() {
+-        closeAllWindows();
+-        Quickshell.execDetached(["bash", "-c", `systemctl poweroff || loginctl poweroff`]);
++        Quickshell.execDetached(["bash", "-c", `hyprshutdown -t 'Shutting down...' --post-cmd 'systemctl poweroff'`]);
++    
+     }
+ 
+     function reboot() {
+-        closeAllWindows();
+-        Quickshell.execDetached(["bash", "-c", `reboot || loginctl reboot`]);
++         Quickshell.execDetached(["bash", "-c", `hyprshutdown -t 'Restarting...' --post-cmd 'reboot'`]);
+     }
+ 
+     function rebootToFirmware() {
+-        closeAllWindows();
+-        Quickshell.execDetached(["bash", "-c", `systemctl reboot --firmware-setup || loginctl reboot --firmware-setup`]);
++         Quickshell.execDetached(["bash", "-c", "hyprshutdown -t 'Restarting...' --post-cmd 'systemctl reboot --firmware-setup'"]);
++
+     }
+ }
+diff --git a/modules/common/widgets/widgetCanvas/WidgetCanvas.qml b/modules/common/widgets/widgetCanvas/WidgetCanvas.qml
+index 52ec800..759a065 100644
+--- a/modules/common/widgets/widgetCanvas/WidgetCanvas.qml
++++ b/modules/common/widgets/widgetCanvas/WidgetCanvas.qml
+@@ -113,7 +113,7 @@ MouseArea {
+     }
+ 
+     onPressed: (mouse) => {
+-        if (Config.options.background.widgetsLocked) return
++        //if (Config.options.background.widgetsLocked) return
+         GlobalStates.desktopWidgetKeyboardFocus = true 
+         root.forceActiveFocus() 
+         root.selecting = true
+@@ -256,4 +256,4 @@ MouseArea {
+         for (let i = 0; i < horizontalPositions.length; i++)
+             flashLineComponent.createObject(root, { vertical: false, linePos: horizontalPositions[i] })
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/modules/ii/background/Background.qml b/modules/ii/background/Background.qml
+index d54a4b9..173d478 100644
+--- a/modules/ii/background/Background.qml
++++ b/modules/ii/background/Background.qml
+@@ -90,9 +90,7 @@ Variants {
+         exclusionMode: ExclusionMode.Ignore
+         WlrLayershell.layer: (GlobalStates.screenLocked && !scaleAnim.running) ? WlrLayer.Overlay : WlrLayer.Bottom
+         WlrLayershell.namespace: "quickshell:background"
+-        WlrLayershell.keyboardFocus: GlobalStates.desktopWidgetKeyboardFocus
+-            ? WlrKeyboardFocus.OnDemand
+-            : WlrKeyboardFocus.None
++        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+         anchors {
+             top: true
+             bottom: true

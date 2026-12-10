@@ -22,3 +22,27 @@ target-*.lock
 .env.*
 backups/
 quarentena/
+
+# segredos
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# dotfiles
+*.bak
+.cache/
+fish/.config/fish/fish_variables
+
+# pesados
+**/mpvpaper_thumbnails/
+*.mp4
+*.iso
+
+# repositórios de terceiros (não versionar aqui)
+quickshell/.config/quickshell/end4-pC/
+quickshell/.config/quickshell/ii/modules/common/widgets/shapes/
+
+# código de terceiros e backups
+quickshell/.config/quickshell/ii/
+*.bak*
